@@ -16,6 +16,7 @@ __pycache__/
 
 # Virtual environment
 .venv/
+OLD/venv/
 
 # Qwen Code
 .qwen/
