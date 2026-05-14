@@ -1,0 +1,21 @@
+[Unit]
+Description=DVT Habbit — трекер привычек
+After=network.target
+
+[Service]
+Type=simple
+User=dvt
+WorkingDirectory=/home/dvt/DVT_habbit
+ExecStart=/home/dvt/DVT_habbit/.venv/bin/python3 execution/app.py
+Restart=always
+RestartSec=5
+
+Environment=CORS_ORIGIN=https://ваш-домен.ru
+Environment=PYTHONUNBUFFERED=1
+
+# Лимиты для 1 ГБ RAM
+MemoryMax=512M
+CPUQuota=80%
+
+[Install]
+WantedBy=multi-user.target

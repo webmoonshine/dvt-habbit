@@ -9,14 +9,102 @@ let calendars = [];
 let selectedCalendarId = null;
 let selectedYear = null;
 let activeMonths = [];
+let currentUser = null;
 
 const MONTH_NAMES = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн',
                      'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
 
+// ─── Auth ───────────────────────────────────────────────────
+
+async function checkAuth() {
+    try {
+        const res = await fetch(`${API_BASE}/auth/me`);
+        const data = await res.json();
+        currentUser = data.user;
+    } catch (e) {
+        currentUser = null;
+    }
+    return currentUser;
+}
+
+function showAuthScreen() {
+    document.getElementById('auth-screen').classList.remove('hidden');
+    document.getElementById('app').classList.add('hidden');
+}
+
+function showApp() {
+    document.getElementById('auth-screen').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    document.getElementById('username-display').textContent = currentUser.username;
+}
+
+function showAuthError(el, msg) {
+    el.textContent = msg;
+    el.classList.remove('hidden');
+}
+
+async function handleLogin(username, password) {
+    const errEl = document.getElementById('login-error');
+    errEl.classList.add('hidden');
+    try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            currentUser = data;
+            await initApp();
+        } else {
+            showAuthError(errEl, data.error || 'Ошибка входа');
+        }
+    } catch (e) {
+        showAuthError(errEl, 'Ошибка соединения');
+    }
+}
+
+async function handleRegister(username, password) {
+    const errEl = document.getElementById('register-error');
+    errEl.classList.add('hidden');
+    try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            currentUser = data;
+            await initApp();
+        } else {
+            showAuthError(errEl, data.error || 'Ошибка регистрации');
+        }
+    } catch (e) {
+        showAuthError(errEl, 'Ошибка соединения');
+    }
+}
+
+async function handleLogout() {
+    try {
+        await fetch(`${API_BASE}/auth/logout`, { method: 'POST' });
+    } catch (e) { /* ignore */ }
+    currentUser = null;
+    document.getElementById('auth-screen').classList.remove('hidden');
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('username-display').textContent = '';
+    // Сброс состояния
+    habits = [];
+    records = {};
+    calendars = [];
+    selectedCalendarId = null;
+    document.getElementById('table-body').innerHTML = '';
+}
+
 // ─── Инициализация ──────────────────────────────────────────
 
-document.addEventListener('DOMContentLoaded', async () => {
-    // Всегда текущий год и все месяцы до сегодня
+async function initApp() {
+    showApp();
     const now = new Date();
     selectedYear = now.getFullYear();
     activeMonths = getAllMonthsWithData(selectedYear);
@@ -31,9 +119,45 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadHabits();
     await loadRecords();
     renderTable();
-
-    // Поллинг — опрос записей каждые 5 секунд для синхронизации между устройствами
     startPolling();
+}
+
+// ─── Auth: DOM events ───────────────────────────────────────
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const user = await checkAuth();
+    if (user) {
+        document.getElementById('username-display').textContent = user.username;
+        await initApp();
+    } else {
+        showAuthScreen();
+    }
+});
+
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    await handleLogin(username, password);
+});
+
+document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('reg-username').value.trim();
+    const password = document.getElementById('reg-password').value;
+    await handleRegister(username, password);
+});
+
+document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        document.getElementById('login-form').classList.toggle('hidden', target !== 'login');
+        document.getElementById('register-form').classList.toggle('hidden', target !== 'register');
+    });
 });
 
 // ─── Поллинг (синхронизация между устройствами) ────────────
