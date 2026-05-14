@@ -1,0 +1,32 @@
+# Environment
+.env
+
+# OAuth
+credentials.json
+token.json
+
+# Temporary files
+.tmp/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Virtual environment
+.venv/
+
+# Qwen Code
+.qwen/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives (project skeleton)
+*.zip

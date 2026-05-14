@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер привычек</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-controls">
+                <div class="calendar-select-wrapper">
+                    <select id="calendar-select" class="calendar-select"></select>
+                    <button id="add-calendar-btn" class="btn btn-icon" title="Новый календарь">+</button>
+                </div>
+                <select id="year-select" class="year-select"></select>
+                <div id="month-select-container" class="month-select"></div>
+            </div>
+            <div class="header-actions">
+                <span id="habit-count" class="badge"></span>
+                <button id="add-habit-btn" class="btn btn-primary" title="Добавить привычку">+</button>
+            </div>
+        </header>
+
+        <div id="habit-form-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Новая привычка</h2>
+                <form id="habit-form">
+                    <div class="form-group">
+                        <label for="habit-name">Название</label>
+                        <input type="text" id="habit-name" required placeholder="Например: Бег по утрам">
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-description">Описание (необязательно)</label>
+                        <textarea id="habit-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="calendar-form-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Новый календарь</h2>
+                <form id="calendar-form">
+                    <div class="form-group">
+                        <label for="calendar-name">Название календаря</label>
+                        <input type="text" id="calendar-name" required placeholder="Например: Здоровье">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeCalendarModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Создать</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">Загрузка...</div>
+
+        <div id="habits-table-wrapper" class="hidden">
+            <table class="habits-table">
+                <thead id="table-head">
+                    <tr>
+                        <th class="habit-name-col">Привычка</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Загружается через JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="report-modal" class="modal hidden">
+        <div class="modal-content report-modal-content">
+            <div class="report-header">
+                <h2 id="report-title">Отчёт</h2>
+                <button class="btn btn-secondary" onclick="closeReportModal()">✕</button>
+            </div>
+            <div id="report-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,741 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-body: #0f0c29;
+    --bg-card: #1e1e32;
+    --bg-card-hover: #2a2a45;
+    --bg-table-head: #2a2a45;
+    --bg-input: #2a2a45;
+    --border: #3a3a5c;
+    --text: #e0e0e0;
+    --text-muted: #999;
+    --text-dim: #666;
+    --accent: #667eea;
+    --accent-hover: #5a6fd6;
+    --danger: #e74c3c;
+    --today-bg: #2d2d4a;
+    --today-text: #ffb74d;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Tektur', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    background: var(--bg-card);
+    padding: 16px 24px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+}
+
+.year-select,
+.calendar-select {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-input);
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+}
+
+.year-select:focus,
+.calendar-select:focus {
+    border-color: var(--accent);
+}
+
+.calendar-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.calendar-select {
+    max-width: 160px;
+}
+
+.btn-icon {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg-input);
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.btn-icon:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Селектор месяцев — кастомный dropdown */
+.month-select {
+    position: relative;
+    min-width: 120px;
+}
+
+.month-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-input);
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.month-select-trigger:focus {
+    border-color: var(--accent);
+}
+
+.month-select-trigger .arrow {
+    font-size: 10px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+}
+
+.month-select.open .month-select-trigger .arrow {
+    transform: rotate(180deg);
+}
+
+.month-select-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 200px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    padding: 6px;
+    display: none;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.month-select.open .month-select-dropdown {
+    display: block;
+}
+
+.month-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    transition: background 0.1s;
+    user-select: none;
+}
+
+.month-option:hover {
+    background: var(--bg-card-hover);
+}
+
+.month-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.month-option span {
+    font-size: 14px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.badge {
+    background: var(--accent);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#add-habit-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Кнопки */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-card-hover);
+}
+
+/* Таблица */
+.habits-table {
+    width: 100%;
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border-collapse: collapse;
+}
+
+.habits-table thead {
+    background: var(--bg-table-head);
+    border-bottom: 2px solid var(--border);
+}
+
+.habits-table thead th {
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.habits-table tbody td {
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.habits-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.habits-table tbody tr:hover {
+    background: var(--bg-card-hover);
+}
+
+/* Колонка дат (первая) */
+.date-col-header {
+    text-align: left !important;
+    min-width: 140px;
+}
+
+.date-header-text {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.report-all-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px 6px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+
+.report-all-btn:hover {
+    opacity: 1;
+    background: var(--bg-card-hover);
+}
+
+.date-label-cell {
+    padding: 12px 15px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.date-label-today {
+    color: var(--today-text);
+}
+
+/* Заголовок привычки */
+.habit-header {
+    min-width: 28px;
+    max-width: 40px;
+    height: 130px;
+    vertical-align: bottom;
+    padding: 8px 4px 4px;
+    text-align: center;
+    position: relative;
+}
+
+.habit-header-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.habit-letter {
+    display: block;
+    font-size: 11px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text);
+}
+
+.habit-pct {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 4px;
+    line-height: 1;
+}
+
+.delete-header-btn {
+    background: transparent;
+    color: var(--danger);
+    padding: 2px 6px;
+    font-size: 11px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.habit-header:hover .delete-header-btn {
+    opacity: 1;
+    border-color: var(--danger);
+}
+
+.delete-header-btn:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* Ячейки с чекбоксами */
+.habit-check-cell {
+    text-align: center;
+    min-width: 60px;
+    padding: 10px 4px;
+}
+
+/* Сегодняшняя строка */
+.row-today {
+    background: var(--today-bg);
+}
+
+.row-today .date-label-cell {
+    color: var(--today-text);
+    font-weight: 700;
+}
+
+/* Кнопка отчёта */
+.report-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px;
+    margin-top: 2px;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.15s;
+    line-height: 1;
+}
+
+.report-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* ─── Отчёт (календарная сетка) ────────── */
+
+.report-modal-content {
+    max-width: 800px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.report-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.report-graph {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.report-months {
+    display: flex;
+    gap: 2px;
+    padding-left: 30px;
+    margin-bottom: 2px;
+}
+
+.report-months span {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.report-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.report-wd-label {
+    width: 30px;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: right;
+    padding-right: 6px;
+    flex-shrink: 0;
+}
+
+.report-day {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.report-day.done {
+    background: var(--accent);
+}
+
+.report-day.missed {
+    background: #2a2a45;
+    border: 1px solid #3a3a5c;
+}
+
+.report-day.future {
+    background: transparent;
+}
+
+.report-day.outside {
+    background: transparent;
+}
+
+.report-month-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* Общий отчёт по календарю */
+.calendar-report {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cal-report-habit {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cal-report-habit:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cal-report-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* Чекбокс */
+.habit-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    background: #2a2a45;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.habit-checkbox:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px;
+}
+
+.habit-checkbox:hover {
+    border-color: var(--accent);
+    transform: scale(1.1);
+}
+
+/* Загрузка */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 0;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    font-family: inherit;
+    background: var(--bg-input);
+    color: var(--text);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-dim);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.empty-state .sub {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .header-controls {
+        gap: 8px;
+    }
+
+    .month-select {
+        min-width: 100px;
+    }
+
+    .month-select-dropdown {
+        min-width: 160px;
+        left: 0;
+        right: auto;
+    }
+
+    .habit-check-cell {
+        min-width: 40px;
+        padding: 8px 2px;
+    }
+
+    .habit-header {
+        min-width: 22px;
+        max-width: 28px;
+        height: 100px;
+        padding: 6px 2px 2px;
+    }
+
+    .habit-letter {
+        font-size: 9px;
+    }
+
+    .delete-header-btn {
+        font-size: 9px;
+        padding: 1px 4px;
+    }
+
+    .date-col-header {
+        min-width: 100px;
+    }
+
+    .date-label-cell {
+        font-size: 11px;
+        padding: 10px 8px;
+    }
+}
